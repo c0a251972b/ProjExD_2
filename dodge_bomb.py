@@ -4,8 +4,10 @@ import pygame as pg
 import random
 import time
 
+
 WIDTH, HEIGHT = 1100, 650
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
+
 
 DELTA = {
     pg.K_UP : (0, -5),
@@ -14,6 +16,7 @@ DELTA = {
     pg.K_RIGHT : (+5, 0)
 }
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
+
 
 def gameover(screen: pg.Surface) -> None:
     black_img = pg.Surface((WIDTH, HEIGHT))
@@ -38,6 +41,7 @@ def gameover(screen: pg.Surface) -> None:
 
     return None
 
+
 def check_bound(rct: pg.Rect) -> tuple[bool, bool]:
     yoko, tate = True, True
     if rct.left < 0 or WIDTH < rct.right:
@@ -45,6 +49,7 @@ def check_bound(rct: pg.Rect) -> tuple[bool, bool]:
     if rct.top < 0 or HEIGHT < rct.bottom:
         tate = False
     return yoko, tate
+
 
 def main():
     pg.display.set_caption("逃げろ！こうかとん")
@@ -113,6 +118,7 @@ def main():
         pg.display.update()
         tmr += 1
         clock.tick(50)
+
 
 if __name__ == "__main__":
     pg.init()
