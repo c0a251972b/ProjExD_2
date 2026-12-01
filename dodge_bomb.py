@@ -2,7 +2,7 @@ import os
 import sys
 import pygame as pg
 import random
-
+import time
 
 WIDTH, HEIGHT = 1100, 650
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
@@ -14,6 +14,29 @@ DELTA = {
     pg.K_RIGHT : (+5, 0)
 }
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
+
+def gameover(screen: pg.Surface) -> None:
+    black_img = pg.Surface((WIDTH, HEIGHT))
+    black_img.fill((0, 0, 0))
+    black_img.set_alpha(100)
+
+    screen.blit(black_img, (0, 0))
+
+    font = pg.font.Font(None, 80)
+    txt = font.render("GAME OVER", True, (255, 255, 255))
+    screen.blit(txt, [300, 200])
+
+    go_img = pg.image.load("fig/8.png")
+    go_rct = go_img.get_rect()
+    go_rct.center = 180, 180
+    screen.blit(go_img, go_rct)
+
+    go_img2 = pg.image.load("fig/8.png")
+    go_rct2 = go_img2.get_rect()
+    go_rct2.center = 750, 180
+    screen.blit(go_img2, go_rct2)
+
+    return None
 
 def check_bound(rct: pg.Rect) -> tuple[bool, bool]:
     yoko, tate = True, True
@@ -28,6 +51,7 @@ def main():
     screen = pg.display.set_mode((WIDTH, HEIGHT))
     bg_img = pg.image.load("fig/pg_bg.jpg")    
     kk_img = pg.transform.rotozoom(pg.image.load("fig/3.png"), 0, 0.9)
+    
     kk_rct = kk_img.get_rect()
     kk_rct.center = 300, 200
 
@@ -47,6 +71,9 @@ def main():
                 return
 
         if kk_rct.colliderect(bb_rct):
+            gameover(screen)
+            pg.display.update()
+            time.sleep(5)
             print("ゲームオーバー")
             return
             
